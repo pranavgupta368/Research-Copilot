@@ -1,7 +1,7 @@
 from typing import Annotated
 from pydantic import BaseModel, AfterValidator
 
-def textCheck(text:str) -> str:
+def text_check(text:str) -> str:
     value = text.strip()
     if not value:
         raise ValueError("Give some text first")
@@ -14,6 +14,6 @@ class Chunk(BaseModel):
 
 class Document(BaseModel):
     id:int
-    text: Annotated[str,AfterValidator(textCheck)]
+    text: Annotated[str,AfterValidator(text_check)]
     source:str
-    meta:dict
+    metadata:dict
