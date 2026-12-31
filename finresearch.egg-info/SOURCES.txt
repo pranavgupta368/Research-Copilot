@@ -1,0 +1,11 @@
+README.md
+pyproject.toml
+finresearch/__init__.py
+finresearch/chunker.py
+finresearch/models.py
+finresearch.egg-info/PKG-INFO
+finresearch.egg-info/SOURCES.txt
+finresearch.egg-info/dependency_links.txt
+finresearch.egg-info/requires.txt
+finresearch.egg-info/top_level.txt
+tests/test_chunker.py
