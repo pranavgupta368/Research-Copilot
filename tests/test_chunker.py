@@ -12,15 +12,14 @@ def test_overlap_bigger():
     with pytest.raises(ValueError,match="Overlap size is bigger than the actual size"):
         chunker(doc,10,12)
 
-def test_overlap():
+def test_overlap_size():
     doc = Document(id=1, text="abcdefghijklm", source="test", metadata={})
-    with pytest.raises(ValueError,match="The size of overlap should not be zero"):
-            chunker(doc,10,0)
+    with pytest.raises(ValueError,match="The overlap or size should not be lessar than zero"):
+        chunker(doc,0,4)
 
 @pytest.mark.parametrize("text, size, overlap, expected", [
     ("abcdefghijklmnopqrstuvwxy", 10, 3, ["abcdefghij", "hijklmnopq", "opqrstuvwx", "vwxy"]),
     ("abcdef", 3, 0, ["abc", "def"]),
-    # your rows here
 ])
 def test_chunk_texts(text, size, overlap, expected):
     doc = Document(id=1, text=text, source="test", metadata={})

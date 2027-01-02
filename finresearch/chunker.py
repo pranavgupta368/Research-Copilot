@@ -1,11 +1,10 @@
 from finresearch.models import Chunk
-from finresearch.models import Document
 
 def chunker(doc,size,overlap):
     if overlap >= size:
         raise ValueError("Overlap size is bigger than the actual size")
-    if overlap == 0:
-        raise ValueError("The size of overlap should not be zero")
+    if overlap < 0 or size <= 0:
+        raise ValueError("The overlap or size should not be lessar than zero")
 
     index = 1
     chunks = []

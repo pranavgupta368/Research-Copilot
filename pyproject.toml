@@ -1,7 +1,7 @@
 [project]
 name = "finresearch"
 version = "0.1.0"
-dependencies = ["pydantic"]
+dependencies = ["pydantic","requests","beautifulsoup4"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
